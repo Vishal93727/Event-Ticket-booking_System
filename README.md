@@ -89,15 +89,3 @@ Frontend tests: `cd frontend && npm test`.
 ## Screenshots
 Run both servers, then capture: login, events dashboard, booking dialog, My Bookings, admin console
 (mobile and desktop widths). Save them in `docs/screenshots/` and link them here.
-
-## My AI Usage
-
-> Complete this section in your own words before submitting.
-
-- **Tools used:** Claude (Anthropic) via Claude Code.
-- **How I used it:** to draft failing tests from the kata's business rules and then the
-  implementation; commits made with its help carry a `Co-Authored-By` trailer.
-- **Reflection:** _write your own reflection on how AI changed your workflow, what you reviewed or
-  changed by hand, and what you would do differently._
-
-Chat history goes in [`prompts/`](prompts/), exactly as exported.
