@@ -1,0 +1,49 @@
+(node:1170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ register creates a user with role "user" and returns no password hash (38.905759ms)
+✔ emails are normalised and must be unique (33.834943ms)
+✔ register validates name, email and password length (0.602755ms)
+✔ configured admin emails register as admin (27.099899ms)
+✔ login returns a token that authenticates back to the same user (56.509297ms)
+✔ login fails with the same error for a bad password or unknown email (71.810079ms)
+(node:1177) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ booking stores a confirmed record with total = price x tickets and reduces seats (71.338568ms)
+✔ total uses the price at booking time even if the event price changes later (63.911758ms)
+✔ total is rounded to cents (61.983025ms)
+✔ invalid ticket counts are rejected and seats do not change (59.526598ms)
+✔ booking exactly all remaining seats works, then the event is sold out (56.521398ms)
+✔ past or started events cannot be booked (56.067003ms)
+✔ booking an unknown event is a 404 (57.840154ms)
+✔ listForUser returns only that user's bookings, newest first, with event info (62.925024ms)
+✔ cancel marks the booking cancelled and returns its tickets to the event (55.547168ms)
+✔ only the owner can cancel (55.459611ms)
+✔ a booking cannot be cancelled twice and seats are returned only once (53.884571ms)
+✔ cancellation is refused once the event has started (53.648171ms)
+✔ cancelling an unknown booking is a 404 (53.104419ms)
+✔ deleting an event with confirmed bookings is refused (53.466118ms)
+(node:1184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ create stores an event and returns it with an id (1.895611ms)
+✔ duplicate event code is rejected with a clear error (1.0696ms)
+✔ create validates every field (0.606906ms)
+✔ list returns only upcoming events, soonest first (1.04178ms)
+✔ update changes fields; keeping its own code is allowed; taking another code is not (0.708256ms)
+✔ delete removes the event and 404s afterwards (0.49418ms)
+✔ add-seats increases availability and requires a whole number >= 1 (0.673462ms)
+✔ search filters by name, venue, category, date range and price range (1.031771ms)
+✔ hash is not the plain password and verifies correctly (86.460078ms)
+✔ the same password hashes differently each time (salted) (53.801977ms)
+✔ a signed token verifies and returns its payload (1.959456ms)
+✔ a token signed with another secret is rejected (0.634832ms)
+✔ a tampered payload is rejected (0.157484ms)
+✔ an expired token is rejected (0.228874ms)
+✔ malformed input is rejected (0.086084ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1418.40946

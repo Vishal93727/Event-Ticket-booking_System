@@ -1,0 +1,48 @@
+flowchart TD
+  subgraph web["Web experience (React + Tailwind)"]
+    router["Hash router<br/>App.jsx"]
+    auth_ui["Login / Sign up"]
+    events_ui["Events dashboard<br/>search, filters, Book dialog"]
+    bookings_ui["My Bookings<br/>Cancel"]
+    admin_ui["Admin console<br/>events, seats"]
+  end
+
+  subgraph api["HTTP layer (Express, app.js)"]
+    guard["Bearer-token guard<br/>+ admin guard"]
+    auth_api["/api/auth/*"]
+    event_api["/api/events/*"]
+    booking_api["/api/events/:id/book<br/>/api/bookings/*"]
+  end
+
+  subgraph domain["Domain services (no HTTP, no SQL)"]
+    auth_svc["authService<br/>register, login, authenticate"]
+    event_svc["eventService<br/>unique code, search, add seats"]
+    booking_svc["bookingService<br/>seat rules, price snapshot, cancel"]
+  end
+
+  subgraph data["Identity and persistence"]
+    jwt["JWT HS256 + scrypt<br/>auth/token.js, password.js"]
+    repos["Repositories<br/>repositories.js"]
+    sqlite[("SQLite file DB<br/>users, events, bookings")]
+  end
+
+  visitor(("Visitor / User"))
+  admin(("Admin"))
+
+  visitor -->|uses| router
+  admin -->|uses| router
+  router --> auth_ui & events_ui & bookings_ui & admin_ui
+  auth_ui -->|fetch| auth_api
+  events_ui -->|fetch| event_api
+  events_ui -->|fetch| booking_api
+  bookings_ui -->|fetch| booking_api
+  admin_ui -->|fetch| event_api
+  event_api & booking_api --> guard
+  guard -->|verifies token| auth_svc
+  auth_api --> auth_svc
+  event_api --> event_svc
+  booking_api --> booking_svc
+  auth_svc --> jwt
+  auth_svc & event_svc & booking_svc --> repos
+  booking_svc -.->|transaction| sqlite
+  repos --> sqlite
