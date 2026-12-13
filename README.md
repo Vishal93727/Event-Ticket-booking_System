@@ -1,7 +1,7 @@
 # Event Ticket Booking System
 
 A full-stack event ticket booking app built for the TDD kata: an **Express + SQLite** REST API
-(this repo's `backend/`) and a React + Tailwind SPA (`frontend/`, in progress).
+(this repo's `backend/`) and a React + Tailwind SPA (`frontend/`).
 
 Users register and log in (JWT), browse and search upcoming events, book tickets and cancel
 bookings. Admins manage events and seats.
@@ -13,7 +13,7 @@ bookings. Admins manage events and seats.
 | Backend domain logic (auth, events, bookings) | Done, 35 passing tests, ~99% line coverage |
 | Backend HTTP layer (Express routes) + 6 end-to-end tests | Written; run `npm test` after `npm install` to confirm |
 | Frontend (React + Tailwind, Vite) | Done: all pages built, 7 passing helper tests |
-| Screenshots | Take them after running the app (see Screenshots) |
+| Production build | Done: Vite build succeeds |
 
 ## Architecture
 
@@ -32,8 +32,8 @@ not in-memory), JWT (HS256) and scrypt password hashing using Node's `crypto`.
 ```bash
 cd backend
 npm install
-cp .env.example .env        # then edit JWT_SECRET and ADMIN_EMAILS
-export $(grep -v '^#' .env | xargs)
+cp .env.example .env        # edit JWT_SECRET and ADMIN_EMAILS if needed
+npm run seed                # optional demo users and events
 npm start                   # http://localhost:4000
 ```
 Registering with an email listed in `ADMIN_EMAILS` creates an admin; everyone else is a normal user.
@@ -77,7 +77,7 @@ started), My Bookings with Cancel, and an admin console (add, edit, delete event
 ### Run locally (two terminals)
 ```bash
 # 1. API
-cd backend && npm install && export JWT_SECRET=a-long-random-secret ADMIN_EMAILS=admin@ticketnest.dev
+cd backend && npm install
 npm run seed      # optional demo data: admin@ticketnest.dev / user@ticketnest.dev, password123
 npm start
 
