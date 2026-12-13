@@ -1,91 +1,51 @@
-# Event Ticket Booking System
+# TicketNest Event Platform
 
-A full-stack event ticket booking app built for the TDD kata: an **Express + SQLite** REST API
-(this repo's `backend/`) and a React + Tailwind SPA (`frontend/`).
+One responsive event-ticketing app combining attendee discovery and bookings with organizer dashboards, ticket sales, QR tickets, and staff validation. The TicketNest identity uses deep teal, warm amber, sand backgrounds, Fraunces headings, and Indian Rupee prices.
 
-Users register and log in (JWT), browse and search upcoming events, book tickets and cancel
-bookings. Admins manage events and seats.
+## Features
 
-## Status
+- Discover and search published events; purchase and view tickets with QR codes.
+- Create and manage events, ticket types, availability, sales periods, and event status.
+- Scan QR codes or manually validate tickets as staff.
+- Register and sign in with email/password; passwords are stored as scrypt hashes.
+- Use the TicketNest booking area for multi-ticket bookings, search filters, cancellation, and admin seat management.
 
-| Part | State |
-| --- | --- |
-| Backend domain logic (auth, events, bookings) | Done, 35 passing tests, ~99% line coverage |
-| Backend HTTP layer (Express routes) + 6 end-to-end tests | Written; run `npm test` after `npm install` to confirm |
-| Frontend (React + Tailwind, Vite) | Done: all pages built, 7 passing helper tests |
-| Production build | Done: Vite build succeeds |
+The advanced platform is served at `/`. The preserved TicketNest booking workflow is available at `/ticketnest#/`. Both use the same frontend build and backend process.
 
-## Architecture
+## Run
 
-![Architecture](docs/architecture.png)
+Requires Node.js 22 or newer.
 
-Four layers: the React web experience, the Express HTTP layer (token and admin guards), framework-free
-domain services that hold every business rule, and persistence (repositories over a SQLite file
-database, with JWT and scrypt for identity). Source of the diagram: [docs/architecture.mmd](docs/architecture.mmd).
-
-## Backend
-
-**Stack:** Node.js >= 22.13, Express 4, SQLite via Node's built-in `node:sqlite` (a file database,
-not in-memory), JWT (HS256) and scrypt password hashing using Node's `crypto`.
-
-### Run locally
 ```bash
 cd backend
-npm install
-cp .env.example .env        # edit JWT_SECRET and ADMIN_EMAILS if needed
-npm run seed                # optional demo users and events
-npm start                   # http://localhost:4000
-```
-Registering with an email listed in `ADMIN_EMAILS` creates an admin; everyone else is a normal user.
-
-### Tests
-```bash
-npm test                    # all tests
-npm run test:coverage       # with coverage
-```
-Latest recorded results: [TEST-REPORT.txt](TEST-REPORT.txt).
-
-### API
-| Method | Path | Access |
-| --- | --- | --- |
-| POST | `/api/auth/register`, `/api/auth/login` | public |
-| GET | `/api/events`, `/api/events/search` (name, venue, category, from, to, minPrice, maxPrice) | user |
-| POST/PUT/DELETE | `/api/events`, `/api/events/:id` | admin |
-| POST | `/api/events/:id/add-seats` `{ "seats": 50 }` | admin |
-| POST | `/api/events/:id/book` `{ "tickets": 2 }` | user |
-| GET | `/api/bookings/me` | user |
-| POST | `/api/bookings/:id/cancel` | booking owner |
-
-Errors are JSON `{ "error": "..." }` with 400 (validation), 401, 403, 404 or 409 (duplicate event
-code, double cancel, started event).
-
-### Design
-`routes (app.js)` -> `services` (business rules, no HTTP/SQL) -> `repositories` (SQL only).
-The clock is injected so time-dependent rules are tested without waiting. Booking and cancel run
-in a database transaction so seats cannot be oversold.
-
-## Frontend
-
-**Stack:** React 18, Vite, Tailwind CSS 3, HTML5/CSS3. Hash-based router, no UI kit.
-Brand: **TicketNest**, deep teal with warm amber accents on a sand background; Fraunces for
-headings, Inter for text. Responsive from phones to desktops.
-
-Pages: log in / sign up, events dashboard with search and filters (name, venue, category, date range,
-price range), booking dialog with ticket stepper and live total (Book is disabled when sold out or
-started), My Bookings with Cancel, and an admin console (add, edit, delete events, add seats).
-
-### Run locally (two terminals)
-```bash
-# 1. API
-cd backend && npm install
-npm run seed      # optional demo data: admin@ticketnest.dev / user@ticketnest.dev, password123
+npm ci
+cp .env.example .env
+# Set AUTH_SECRET and JWT_SECRET to private random values.
 npm start
-
-# 2. Web app (proxies /api to http://localhost:4000)
-cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
-Frontend tests: `cd frontend && npm test`.
 
-## Screenshots
-Run both servers, then capture: login, events dashboard, booking dialog, My Bookings, admin console
-(mobile and desktop widths). Save them in `docs/screenshots/` and link them here.
+The API listens on `http://localhost:8080`. `DATABASE_URL` is optional; when PostgreSQL is unavailable, the platform API uses `./data/events.sqlite`. TicketNest's booking API uses `./data/ticketnest.sqlite`.
+
+In a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite development server proxies API requests to port 8080.
+
+Configure `PLATFORM_ORGANIZER_EMAILS` and `PLATFORM_STAFF_EMAILS` in `backend/.env` to grant those roles to specific accounts. Public signup creates attendee accounts by default. `ADMIN_EMAILS` controls admin access in the TicketNest booking workflow.
+
+## APIs and Tests
+
+The advanced event/ticket API is under `/api/v1`; registration and login are `/api/v1/auth/register` and `/api/v1/auth/login`. The TicketNest booking API remains under `/api`, including `/api/events/search`, `/api/bookings/me`, and booking cancellation.
+
+Run the combined backend suite with `cd backend && npm test`; run legacy frontend helper tests with `cd frontend && npm test`; build the frontend with `cd frontend && npm run build`.
+
+Prices are formatted as INR (`₹`) throughout the interface. Payment entry is a mock flow and does not process real payments.
+
+## Documentation
+
+The comprehensive design brief and implementation notes are in [docs/event-ticket-app-combined.md](docs/event-ticket-app-combined.md). TicketNest's service architecture is in [docs/architecture.mmd](docs/architecture.mmd), with its rendered diagram at [docs/architecture.png](docs/architecture.png).

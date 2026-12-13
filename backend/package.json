@@ -1,15 +1,22 @@
 {
-  "name": "event-ticket-booking-backend",
+  "name": "devtiro-event-ticket-backend",
   "version": "1.0.0",
-  "description": "REST API for the Event Ticket Booking System (Express + SQLite)",
+  "private": true,
+  "description": "Event Ticket Platform API using Express and PostgreSQL",
   "main": "src/server.js",
-  "engines": { "node": ">=22.13" },
-  "scripts": {
-    "start": "node --env-file=.env src/server.js",
-    "seed": "node src/seed.js",
-    "test": "node --test --test-reporter=spec",
-    "test:coverage": "node --test --experimental-test-coverage",
-    "test:report": "node --test --test-reporter=spec --test-reporter-destination=test-report.txt"
+  "engines": {
+    "node": ">=22.9"
   },
-  "dependencies": { "express": "^4.21.2", "cors": "^2.8.5" }
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.ticketnest --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env.ticketnest --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jose": "^5.9.6",
+    "pg": "^8.13.3",
+    "qrcode": "^1.5.4"
+  }
 }

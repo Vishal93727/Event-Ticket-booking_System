@@ -1,20 +1,28 @@
-const { createDb } = require('./db');
-const { createServices } = require('./services');
 const { createApp } = require('./app');
+const { createPool, initializeDatabase } = require('./db');
+const { createLocalTokenVerifier } = require('./auth');
+const { createTicketNestLegacyApi } = require('./ticketnest-legacy');
 
-const secret = process.env.JWT_SECRET;
-if (!secret || secret.length < 16) {
-  console.error('Set JWT_SECRET (at least 16 characters) before starting the server.');
-  process.exit(1);
+async function start() {
+  const pool = await createPool();
+  await initializeDatabase(pool);
+  const port = Number(process.env.PORT) || 8080;
+  const verifyToken = createLocalTokenVerifier();
+  const ticketNest = createTicketNestLegacyApi();
+  const server = createApp({ pool, verifyToken, legacyApp: ticketNest.app }).listen(port, () => {
+    console.log(`TicketNest APIs listening on http://localhost:${port} (${pool.mode} platform database)`);
+  });
+
+  const shutdown = () => server.close(async () => {
+    ticketNest.close();
+    await pool.end();
+    process.exit(0);
+  });
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
 }
 
-const services = createServices({
-  db: createDb(process.env.DB_PATH || 'tickets.db'),
-  clock: () => new Date(),
-  secret,
-  adminEmails: (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim()).filter(Boolean),
+start().catch((error) => {
+  console.error('Unable to start the Event Ticket API:', error.message);
+  process.exitCode = 1;
 });
-
-const port = Number(process.env.PORT) || 4000;
-createApp(services, { corsOrigin: process.env.CORS_ORIGIN || '*' }).listen(port, () =>
-  console.log(`Event Ticket API listening on http://localhost:${port}`));
