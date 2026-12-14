@@ -24,6 +24,7 @@ function eventRepository(db) {
   return {
     findById: byId,
     findByCode: (code) => toEvent(db.prepare('SELECT * FROM events WHERE code = ?').get(code)),
+    listAll: () => db.prepare('SELECT * FROM events ORDER BY starts_at, id').all().map(toEvent),
     insert: (e) => {
       const info = db.prepare('INSERT INTO events (code, name, venue, category, starts_at, price, seats_available) VALUES (?, ?, ?, ?, ?, ?, ?)')
         .run(e.code, e.name, e.venue, e.category, e.startsAt, e.price, e.seatsAvailable);

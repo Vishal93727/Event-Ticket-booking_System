@@ -40,6 +40,7 @@ function createApp({ auth, events, bookings }, { corsOrigin = '*' } = {}) {
 
   // --- Events (protected). "/search" must be registered before "/:id" routes. ---
   app.get('/api/events', requireAuth, handle((_req, res) => res.json({ events: events.list() })));
+  app.get('/api/admin/events', requireAuth, requireAdmin, handle((_req, res) => res.json({ events: events.listAll() })));
   app.get('/api/events/search', requireAuth, handle((req, res) => res.json({ events: events.search(req.query) })));
   app.post('/api/events', requireAuth, requireAdmin, handle((req, res) => res.status(201).json({ event: events.create(req.body) })));
   app.put('/api/events/:id', requireAuth, requireAdmin, handle((req, res) => res.json({ event: events.update(idParam(req), req.body) })));

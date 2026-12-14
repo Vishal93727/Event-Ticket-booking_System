@@ -39,6 +39,7 @@ export const api = {
   register: (b) => request('POST', '/api/auth/register', b),
   login: (b) => request('POST', '/api/auth/login', b),
   searchEvents: (qs) => request('GET', `/api/events/search${qs ? `?${qs}` : ''}`),
+  adminEvents: () => request('GET', '/api/admin/events'),
   createEvent: (b) => request('POST', '/api/events', b),
   updateEvent: (id, b) => request('PUT', `/api/events/${id}`, b),
   deleteEvent: (id) => request('DELETE', `/api/events/${id}`),

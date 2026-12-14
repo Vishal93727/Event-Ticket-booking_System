@@ -12,6 +12,26 @@ One responsive event-ticketing app combining attendee discovery and bookings wit
 
 The advanced platform is served at `/`. The preserved TicketNest booking workflow is available at `/ticketnest#/`. Both use the same frontend build and backend process.
 
+## Screenshots
+
+### Attendee event discovery
+
+![Attendee event discovery page](docs/images/ui-design-attendee-landing-page-v1.webp)
+
+### Organizer dashboard
+
+![Organizer dashboard](docs/images/ui-design-dashboard-landing-page-v1.webp)
+
+### Event creation
+
+![Create event page](docs/images/ui-design-create-event-page-v1.webp)
+
+## System Architecture
+
+![TicketNest system architecture](docs/architecture.png)
+
+The React frontend communicates with the Express HTTP layer. Authentication and admin guards protect the API routes, while domain services implement event, booking, and authorization logic. Repositories persist users, events, and bookings in SQLite.
+
 ## Run
 
 Requires Node.js 22 or newer.

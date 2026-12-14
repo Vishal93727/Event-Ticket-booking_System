@@ -11,7 +11,7 @@ const NONE = {};
 /** Admin console: create, edit, delete events and add seats. */
 export default function AdminPage() {
   const toast = useToast();
-  const { events, loading, error, reload } = useEvents(NONE, 0);
+  const { events, loading, error, reload } = useEvents(NONE, 0, true);
   const [dialog, setDialog] = useState(null); // { type: 'form' | 'seats', event? }
   const done = () => { setDialog(null); reload(); };
 
@@ -25,12 +25,12 @@ export default function AdminPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-nest-900">Manage events</h1>
-          <p className="text-slate-500">Upcoming events. Events with confirmed bookings cannot be deleted.</p>
+          <p className="text-slate-500">All events, including past events. Events with confirmed bookings cannot be deleted.</p>
         </div>
         <button type="button" className="btn-accent" onClick={() => setDialog({ type: 'form' })}>+ Add event</button>
       </div>
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-      {!loading && events.length === 0 && !error && <div className="card p-10 text-center text-slate-500">No upcoming events. Add your first one.</div>}
+      {!loading && events.length === 0 && !error && <div className="card p-10 text-center text-slate-500">No events yet. Add your first one.</div>}
 
       <div className="space-y-3">
         {events.map((e) => (

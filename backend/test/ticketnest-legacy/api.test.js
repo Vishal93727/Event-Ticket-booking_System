@@ -79,6 +79,25 @@ test('list and search return upcoming events', async () => {
   assert.equal((await call('GET', '/api/events/search?minPrice=abc', { token: admin })).status, 400);
 });
 
+test('admin event dashboard includes past events and is admin-only', async () => {
+  clock.set('2030-02-15T00:00:00Z');
+  try {
+    const admin = await signUp('Ada4', 'admin@example.com');
+    const user = await signUp('Uma', 'uma-dashboard@example.com');
+    await call('POST', '/api/events', {
+      token: admin,
+      body: validEvent({ code: 'PAST1', startsAt: '2030-02-01T10:00:00Z' }),
+    });
+
+    const allEvents = await call('GET', '/api/admin/events', { token: admin });
+    assert.equal(allEvents.status, 200);
+    assert.ok(allEvents.body.events.some((event) => event.code === 'PAST1'));
+    assert.equal((await call('GET', '/api/admin/events', { token: user })).status, 403);
+  } finally {
+    clock.set('2030-01-01T00:00:00Z');
+  }
+});
+
 test('booking flow: book, list mine, cancel, and error cases', async () => {
   const admin = await signUp('Ada3', 'admin@example.com');
   const alice = await signUp('Alice', 'alice-api@example.com');

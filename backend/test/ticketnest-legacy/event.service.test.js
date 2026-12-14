@@ -36,6 +36,14 @@ test('list returns only upcoming events, soonest first', () => {
   assert.deepEqual(events.list().map((e) => e.code), ['B']);
 });
 
+test('listAll includes past and upcoming events, soonest first', () => {
+  const { events } = buildServices();
+  events.create(validEvent({ code: 'B', startsAt: '2030-03-01T10:00:00Z' }));
+  events.create(validEvent({ code: 'A', startsAt: '2030-02-01T10:00:00Z' }));
+  events.create(validEvent({ code: 'OLD', startsAt: '2029-12-01T10:00:00Z' }));
+  assert.deepEqual(events.listAll().map((e) => e.code), ['OLD', 'A', 'B']);
+});
+
 test('update changes fields; keeping its own code is allowed; taking another code is not', () => {
   const { events } = buildServices();
   const a = events.create(validEvent({ code: 'A' }));

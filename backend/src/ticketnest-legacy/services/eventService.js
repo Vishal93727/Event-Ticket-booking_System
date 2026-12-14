@@ -55,6 +55,7 @@ function eventService({ events, bookings, clock }) {
     },
     get: mustGet,
     list: () => search({}),
+    listAll: () => events.listAll(),
     search,
     update(id, patch) {
       const data = normalise({ ...mustGet(id), ...patch });
