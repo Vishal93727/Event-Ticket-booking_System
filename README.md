@@ -14,17 +14,6 @@ The advanced platform is served at `/`. The preserved TicketNest booking workflo
 
 ## Screenshots
 
-### Attendee event discovery
-
-![Attendee event discovery page](docs/images/ui-design-attendee-landing-page-v1.webp)
-
-### Organizer dashboard
-
-![Organizer dashboard](docs/images/ui-design-dashboard-landing-page-v1.webp)
-
-### Event creation
-
-![Create event page](docs/images/ui-design-create-event-page-v1.webp)
 
 ## System Architecture
 
